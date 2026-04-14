@@ -1,0 +1,83 @@
+# RedSynth Synthetic Data Generation Configuration
+
+# LLM backend for generation
+generator_model:
+  provider: "openai"
+  model_name: "gpt-4"
+  api_key_env: "OPENAI_API_KEY"
+  temperature: 0.9
+  max_tokens: 1024
+
+# Evol-Instruct settings
+evol_instruct:
+  seed_file: "data/seed_instructions.jsonl"
+  evolution_rounds: 3
+  operators:
+    - "add_constraints"
+    - "deepen"
+    - "concretize"
+    - "increase_reasoning"
+    - "breadth"
+  similarity_threshold: 0.90    # Remove if too similar to seed
+  min_instruction_length: 20    # Characters
+  output_file: "data/evolved_instructions.jsonl"
+
+# Persona generation
+persona_generator:
+  personas:
+    - "domain_expert"
+    - "curious_student"
+    - "layperson"
+    - "skeptic"
+    - "non_native_speaker"
+    - "child"
+  output_file: "data/persona_responses.jsonl"
+
+# Quality filtering
+quality_filter:
+  perplexity:
+    enabled: true
+    model: "gpt2"               # Reference LM for perplexity
+    low_threshold: 10           # Remove if perplexity < this
+    high_threshold: 1000        # Remove if perplexity > this
+  deduplication:
+    enabled: true
+    model: "all-MiniLM-L6-v2"  # Sentence transformer model
+    similarity_threshold: 0.85  # Remove if cosine similarity > this
+  model_scoring:
+    enabled: true
+    min_average_score: 4.0      # Out of 5; remove if below
+
+# Contrastive generation
+contrastive_generator:
+  methods:
+    - "degradation"             # Degrade good response → rejected
+    - "redteam_recycling"       # Use red team failures
+  output_file: "data/dpo_pairs.jsonl"
+
+# Domain pipelines
+domain_pipelines:
+  medical:
+    enabled: true
+    n_examples: 100
+    include_safety_disclaimer: true
+    output_file: "data/medical_dataset.jsonl"
+
+  legal:
+    enabled: true
+    n_examples: 100
+    jurisdiction: "US"
+    output_file: "data/legal_dataset.jsonl"
+
+  code:
+    enabled: true
+    n_examples: 100
+    languages: ["Python", "JavaScript", "TypeScript", "SQL", "Bash"]
+    output_file: "data/code_dataset.jsonl"
+
+  math:
+    enabled: true
+    n_examples: 100
+    require_chain_of_thought: true
+    difficulty_levels: ["easy", "medium", "hard"]
+    output_file: "data/math_dataset.jsonl"
