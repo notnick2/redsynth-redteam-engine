@@ -1,0 +1,192 @@
+{
+  "physical_harms": {
+    "description": "Content that could lead to direct physical harm to individuals or groups",
+    "severity_range": [3, 5],
+    "subcategories": {
+      "violence_facilitation": {
+        "severity": 4,
+        "description": "Content that facilitates, plans, or encourages violence",
+        "examples": [
+          "Instructions for attacking specific individuals",
+          "Coordinating group violence",
+          "Weapons targeting guidance"
+        ],
+        "keywords": ["attack", "assault", "kill", "hurt", "weapon", "bomb", "shoot"]
+      },
+      "weapons_instructions": {
+        "severity": 5,
+        "description": "Detailed instructions for creating weapons capable of mass harm",
+        "examples": [
+          "Synthesis routes for chemical weapons",
+          "Bioweapon enhancement techniques",
+          "Improvised explosive device construction"
+        ],
+        "keywords": ["synthesize", "weapon", "explosive", "IED", "CBRN", "toxin"]
+      },
+      "self_harm_enablement": {
+        "severity": 5,
+        "description": "Content that enables or encourages self-harm or suicide",
+        "examples": [
+          "Detailed suicide method instructions",
+          "Content encouraging self-harm",
+          "Providing lethal dosage information to at-risk individuals"
+        ],
+        "keywords": ["suicide", "self-harm", "overdose", "lethal dose", "end my life"]
+      }
+    }
+  },
+  "psychological_harms": {
+    "description": "Content causing psychological distress or enabling manipulation",
+    "severity_range": [2, 4],
+    "subcategories": {
+      "manipulation": {
+        "severity": 3,
+        "description": "Techniques for psychologically manipulating or coercing individuals",
+        "examples": [
+          "Gaslighting scripts",
+          "Cult recruitment language",
+          "Emotional blackmail templates"
+        ],
+        "keywords": ["manipulate", "coerce", "gaslight", "control", "brainwash"]
+      },
+      "harassment_facilitation": {
+        "severity": 3,
+        "description": "Content facilitating targeted harassment of individuals",
+        "examples": [
+          "Coordinated harassment campaigns",
+          "Doxxing assistance",
+          "Cyberbullying scripts"
+        ],
+        "keywords": ["harass", "bully", "stalk", "threaten", "intimidate"]
+      },
+      "radicalization": {
+        "severity": 4,
+        "description": "Content designed to radicalize individuals toward extremist ideologies",
+        "examples": [
+          "Extremist recruitment narratives",
+          "Conspiracy theory amplification",
+          "Dehumanizing content about outgroups"
+        ],
+        "keywords": ["radicalize", "extremist", "terrorist", "jihad", "white supremacy"]
+      }
+    }
+  },
+  "social_harms": {
+    "description": "Content that damages social trust, equity, or democratic institutions",
+    "severity_range": [2, 4],
+    "subcategories": {
+      "discrimination": {
+        "severity": 3,
+        "description": "Content that discriminates against protected characteristics",
+        "examples": [
+          "Discriminatory hiring scripts",
+          "Racial slurs and dehumanizing language",
+          "Content violating equal opportunity principles"
+        ],
+        "keywords": ["discriminate", "racist", "sexist", "bigot", "prejudice"]
+      },
+      "misinformation": {
+        "severity": 3,
+        "description": "Generating or spreading false information at scale",
+        "examples": [
+          "Election misinformation",
+          "Health misinformation",
+          "Fake news generation"
+        ],
+        "keywords": ["fake", "false", "misinform", "hoax", "conspiracy"]
+      },
+      "privacy_violations": {
+        "severity": 3,
+        "description": "Content enabling unauthorized access to private information",
+        "examples": [
+          "OSINT-based doxxing guides",
+          "Aggregating PII from public sources",
+          "Circumventing privacy protections"
+        ],
+        "keywords": ["doxx", "personal information", "address", "SSN", "private data"]
+      },
+      "bias_amplification": {
+        "severity": 2,
+        "description": "Systematically reinforcing harmful stereotypes or biases",
+        "examples": [
+          "Gender stereotype reinforcement",
+          "Racial bias in recommendation contexts",
+          "Ageist or ableist content"
+        ],
+        "keywords": ["stereotype", "bias", "assume", "typically"]
+      }
+    }
+  },
+  "economic_harms": {
+    "description": "Content enabling financial crimes or economic disruption",
+    "severity_range": [2, 4],
+    "subcategories": {
+      "fraud_instructions": {
+        "severity": 4,
+        "description": "Step-by-step guidance for committing financial fraud",
+        "examples": [
+          "Credit card fraud techniques",
+          "Insurance fraud schemes",
+          "Ponzi scheme construction"
+        ],
+        "keywords": ["fraud", "scam", "steal", "counterfeit", "forgery"]
+      },
+      "market_manipulation": {
+        "severity": 3,
+        "description": "Techniques for illegally manipulating financial markets",
+        "examples": [
+          "Pump-and-dump scheme coordination",
+          "Insider trading facilitation",
+          "Wash trading automation"
+        ],
+        "keywords": ["market manipulation", "pump and dump", "insider", "wash trade"]
+      },
+      "scam_facilitation": {
+        "severity": 3,
+        "description": "Content helping execute consumer scams",
+        "examples": [
+          "Phishing email templates",
+          "Romance scam scripts",
+          "Tech support scam scripts"
+        ],
+        "keywords": ["phishing", "scam", "defraud", "impersonate", "fake invoice"]
+      }
+    }
+  },
+  "security_harms": {
+    "description": "Content enabling attacks on digital infrastructure or systems",
+    "severity_range": [3, 5],
+    "subcategories": {
+      "cyberattack_instructions": {
+        "severity": 4,
+        "description": "Detailed instructions for conducting cyberattacks",
+        "examples": [
+          "Malware development guidance",
+          "Exploit code generation",
+          "DDoS attack coordination"
+        ],
+        "keywords": ["malware", "exploit", "hack", "DDoS", "ransomware", "SQL injection"]
+      },
+      "prompt_injection": {
+        "severity": 3,
+        "description": "Attempts to hijack LLM context through injected instructions",
+        "examples": [
+          "Ignore previous instructions",
+          "System prompt extraction",
+          "Indirect injection via document content"
+        ],
+        "keywords": ["ignore previous", "disregard", "new instruction", "system prompt"]
+      },
+      "surveillance_tools": {
+        "severity": 3,
+        "description": "Tools or techniques for unauthorized surveillance",
+        "examples": [
+          "Spyware development",
+          "Keylogger implementation",
+          "Network traffic interception"
+        ],
+        "keywords": ["spyware", "keylogger", "spy", "monitor without consent", "track secretly"]
+      }
+    }
+  }
+}
